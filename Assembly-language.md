@@ -74,3 +74,7 @@ There is only one directive currently supported : `.word`. This directive create
     .word 0
     .word 2 * 3
     .word (@bar + 7) * @foo - .
+
+## Comments
+
+Two kinds of comments are supported : C99-style comments starting with `//` and shell-style comments starting with `#`. Both types of comments extend only to the end of line, and as there is no line continuation character, every commented line must have its own `//` or `#` character. As long as the comment does not turn one token or lexeme into two, however, comments can come anywhere in the program text.
