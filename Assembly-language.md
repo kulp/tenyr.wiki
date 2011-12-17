@@ -14,13 +14,17 @@ The Tenor assembly language is first of all case-insensitive. Further, it is alg
 
 The operation "load the immediate value 10 into register B" is effected with `b <- 10`.
 
+## Registers
+
+There are 16 general-purpose registers, all 32 bits wide, named A through P. Register A, when read from, is always 0 ; it can be written to, but with no effect. Register P is the program counter / instruction pointer ; it can be written to directly, but otherwise will increment by 1 with every executed instruction. Its current value is the address of the executing instruction.
+
 ## Syntax
 All operations in Tenor have basically two major forms :
 
 1. Z arrow X op Y + I
-2. Z <- I
+2. Z <- J
 
-where `arrow` is `<-` or `->` ; op is one of the supported [operations](#operations) ; Z, X, and Y are named registers ; and I is an immediate value. Dereferencing (using the value as a pointer into memory, and retrieving or storing through that pointer) is also possible ; form 1 can dereference either side of the arrow, or both. For example, using real register names this time :
+where `arrow` is `<-` or `->` ; op is one of the supported [operations](#operations) ; Z, X, and Y are named registers ; and I and J are immediate values (I is 12 bits, sign-extended ; J is 24-bits optionally sign extended by prefixing with `$`). Dereferencing (using the value as a pointer into memory, and retrieving or storing through that pointer) is also possible ; form 1 can dereference either side of the arrow, or both. For example, using real register names this time :
 
      b  <-  c + d + 1   # load b with the value c+d+1
      b  <- [c + d + 1]  # load b with the value at address c+d+1
