@@ -44,7 +44,6 @@ Currently the following operations are supported. These operations have not yet 
 * X &  Y : **bitwise and**
 * X +  Y : **add**
 * X *  Y : **multiply**
-* X %  Y : modulus
 * X << Y : **shift left**
 * X <= Y : compare less than or equal
 * X == Y : compare equal
