@@ -1,4 +1,4 @@
-The Tenor assembly language is algebraic, rather than mnemonic like most common assembly languages : it doesn't use keywords like `mov` or `xor` to signal operations to the [[assembler]]. Examples will clarify :
+The Tenor assembly language is first of all case-insensitive. Further, it is algebraic, rather than mnemonic like most common assembly languages : it doesn't use keywords like `mov` or `xor` to signal operations to the [[assembler]]. [Examples](https://github.com/kulp/Tenor/tree/master/ex) will clarify :
 
     _start:
         b <- 10         // set up loop constraint
@@ -34,8 +34,7 @@ and when the right-hand side is dereferenced, the arrows can be reversed :
 
 ## Operations <a name="wiki-operations"></a>
 
-Currently the following operations are supported. These operations have not yet been finalised, since some of them are not as friendly to [[synthesis]]. Operations that are guaranteed to remain appear in bold font.
-
+Currently the following operations are supported. These operations have not yet been finalised, since some of them are not as friendly to [[synthesis]]. Operations that are guaranteed to remain appear in bold font. Keep in mind that operations take registers for both operands ; the only operations permitted with immediate values (or constant expressions composed of immediate values and references to [labels](#labels)) are addition and subtraction, due to the fixed [[instruction format]].
 
 * X |  Y : **bitwise or**
 * X &  Y : **bitwise and**
@@ -53,3 +52,25 @@ Currently the following operations are supported. These operations have not yet 
 * X >> Y : shift right logical
 * X >  Y : **compare greater than**
 * X <> Y : compare not equal
+
+## Labels <a name="wiki-labels"></a>
+
+Labels are strings from 2 - 31 characters long that are used to mark and refer to addresses in a code symbolically. They must match the regular expression `/[A-Z_][A-Z0-9_]{1,30}/`. A label is created by suffixing it with a colon, and is referred to by prefixing it with an at-sign :
+
+        b <- @foo
+    foo:
+        .word 0xbeef
+
+at which point register B now contains the address represented by `foo`, which points to a 32-bit word containing the value `0x0000beef`. `.word` is a [directive](#directives).
+
+The `.` character can be used as a sort of special label reference, to the current instruction or directive. For example, if `bar` in the following example represents address 6, then the value at `bar` will be 11.
+
+    bar: .word . + 5
+
+## Directives <a name="wiki-directives"></a>
+
+There is only one directive currently supported : `.word`. This directive creates a 32-bit word containing the value of the expression following it. For example :
+
+    .word 0
+    .word 2 * 3
+    .word (@bar + 7) * @foo - .
