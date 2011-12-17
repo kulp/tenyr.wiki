@@ -22,19 +22,25 @@ There are 16 general-purpose registers, all 32 bits wide, named A through P. Reg
 All operations in Tenor have basically two major forms :
 
 1. Z arrow X op Y + I
-2. Z <- J
+2. Z arrow J
 
-where `arrow` is `<-` or `->` ; op is one of the supported [operations](#operations) ; Z, X, and Y are named registers ; and I and J are immediate values (I is 12 bits, sign-extended ; J is 24-bits optionally sign extended by prefixing with `$`). Dereferencing (using the value as a pointer into memory, and retrieving or storing through that pointer) is also possible ; form 1 can dereference either side of the arrow, or both. For example, using real register names this time :
+where `arrow` is `<-` or `->` ; op is one of the supported [operations](#operations) ; Z, X, and Y are named registers ; and I and J are immediate values (I is 12 bits, sign-extended ; J is 24-bits sign-extended). Dereferencing (using the value as a pointer into memory, and retrieving or storing through that pointer) is also possible ; form 1 can dereference either side of the arrow, or both. For example, using real register names this time :
 
      b  <-  c + d + 1   # load b with the value c+d+1
      b  <- [c + d + 1]  # load b with the value at address c+d+1
     [b] <-  c + d + 1   # store to address b the value c+d+1
     [b] <- [c + d + 1]  # store to address b the value at address c+d+1
+     b  <-  0x333333    # load b with the value 0x333333
+     b  <- [0x333333]   # load b with the value at address 0x333333
+    [b] <-  0x333333    # store to address b the value 0x333333
+    [b] <- [0x333333]   # store to address b the value at address 0x333333
 
 and when the right-hand side is dereferenced, the arrows can be reversed :
 
      b  -> [c + d + 1]  # store b to address c+d+1
     [b] -> [c + d + 1]  # store to address c+d+1 the value at address b
+     b  -> [0x333333]   # store b to address 0x333333
+    [b] -> [0x333333]   # store to address 0x333333 the value at address b
 
 ## Operations <a name="wiki-operations"></a>
 
