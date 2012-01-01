@@ -1,4 +1,4 @@
-The Tenor assembler (`tas.c`) converts between Tenor [[assembly language]] and assembled representations (currently either absolute binary files or ASCII-encoded hexadecimal 32-bit words).
+The tenyr assembler (`tas.c`) converts between tenyr [[assembly language]] and assembled representations (currently either absolute binary files or ASCII-encoded hexadecimal 32-bit words).
 
 `tas --help` produces the following usage description :
 
@@ -11,4 +11,4 @@ The Tenor assembler (`tas.c`) converts between Tenor [[assembly language]] and a
       -h, --help            display this message
       -V, --version         print the string 'tas version 2372637'
 
-where the version number is of course subject to change (in this example it refers to [commit 2372637](https://github.com/kulp/Tenor/commit/2372637)).
+where the version number is of course subject to change (in this example it refers to [commit 2372637](https://github.com/kulp/tenyr/commit/2372637)).

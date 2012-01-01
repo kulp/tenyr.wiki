@@ -1,4 +1,4 @@
-The Tenor simulator (`tsim.c`) simulates the Tenor [[machine]], reading output files produced by the [[assembler]].
+The tenyr simulator (`tsim.c`) simulates the tenyr [[machine]], reading output files produced by the [[assembler]].
 
 `tsim --help` produces the following usage description :
 
@@ -11,4 +11,4 @@ The Tenor simulator (`tsim.c`) simulates the Tenor [[machine]], reading output f
       -h, --help            display this message
       -V, --version         print the string 'tsim version 1906f89'
 
-where the version number is of course subject to change (in this example it refers to [commit 1906f89](https://github.com/kulp/Tenor/commit/1906f89)).
+where the version number is of course subject to change (in this example it refers to [commit 1906f89](https://github.com/kulp/tenyr/commit/1906f89)).

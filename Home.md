@@ -1,6 +1,6 @@
-Tenor aspires to be a complete 32-bit computing environment (simulated architecture, operating system, compiler, utilities). It is very much a work in progress. A preliminary [[assembler]] / disassembler (tas) and [[simulator]] (tsim) exist, and the [toycen](https://github.com/kulp/toycen) compiler project will probably supply the compiler component when it can generate code at all.
+tenyr aspires to be a complete 32-bit computing environment (simulated architecture, operating system, compiler, utilities). It is very much a work in progress. A preliminary [[assembler]] / disassembler (tas) and [[simulator]] (tsim) exist, and the [toycen](https://github.com/kulp/toycen) compiler project will probably supply the compiler component when it can generate code at all.
 
-The Tenor architecture and its simulator have the following features (which may be construed as bugs) :
+The tenyr architecture and its simulator have the following features (which may be construed as bugs) :
 
 * two's complement
     * true = -1, false = 0
