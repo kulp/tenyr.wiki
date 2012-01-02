@@ -3,7 +3,7 @@ The tenyr assembly language is first of all case-insensitive. Further, it is alg
     _start:
         b <- 10         // set up loop constraint
         // comments can appear anywhere on a line
-        d <- $-5        // load multiplier
+        d <- -5         // load multiplier
     top:
         b <- b - 1      // decrement loop variable
         c <- b > a      // compare b to 0
