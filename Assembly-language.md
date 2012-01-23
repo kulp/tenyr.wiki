@@ -35,12 +35,12 @@ where `arrow` is `<-` or `->` ; op is one of the supported [operations](#operati
     [b] <-  0x333333    # store to address b the value 0x333333
     [b] <- [0x333333]   # store to address b the value at address 0x333333
 
-and when the right-hand side is dereferenced, the arrows can be reversed :
+and when the right-hand side is dereferenced, the arrows can be reversed ( :
 
      b  -> [c + d + 1]  # store b to address c+d+1
     [b] -> [c + d + 1]  # store to address c+d+1 the value at address b
-     b  -> [0x333333]   # store b to address 0x333333
-    [b] -> [0x333333]   # store to address 0x333333 the value at address b
+     b  -> [0x333]      # store b to address 0x333 (interpreted as [a + 0x333])
+    [b] -> [0x333]      # store to address 0x333 the value at address b
 
 ## Operations <a name="wiki-operations"></a>
 
