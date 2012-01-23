@@ -78,11 +78,23 @@ The `.` character can be used as a sort of special label reference, to the curre
 
 ## Directives <a name="wiki-directives"></a>
 
-There is only one directive currently supported : `.word`. This directive creates a 32-bit word containing the value of the expression following it. For example :
+The directives currently supported are
+
+* `.word` — This directive creates 32-bit words containing the values of the expressions following it (multiple expressions must be separated by commas).
+* `.ascii` — This directive packs the double-quoted string following it at 8 bits per character into 32-bit words, little end first.
+
+### `.word`
+For example :
 
     .word 0
-    .word 2 * 3
+    .word 2 * 3, 3 * 4, 0x2
     .word (@bar + 7) * @foo - .
+
+### `.ascii`
+For example :
+
+    .ascii "hello, world"
+    .ascii "this" " " "is a series of " "concatenations"
 
 ## Comments
 
