@@ -58,7 +58,10 @@ Currently the following operations are supported. These operations have not yet 
 * X >  Y : **compare greater than** (signed)
 * X <> Y : compare not equal (signed)
 
-When instruction format 2 is used (so that Y is actually an immediate value), the 12-bit immediate value is first sign-extended to 32 bits in length, and then it is used as an unsigned or as a signed value, as stated above.
+When an immediate value appears as the second operand in an operation, it will be sign-extended before the operation if used in a signed operation, and zero-extended otherwise. If it appears alone on the right side of the arrow, it can be preceded by a dollar sign `$` to indicate that it should not be sign-extended ; otherwise it will be sign-extended.
+
+    B <-  0xfff # B now contains 0xffffffff
+    C <- $0xfff # C now contains 0x00000fff
 
 ## Labels <a name="wiki-labels"></a>
 
