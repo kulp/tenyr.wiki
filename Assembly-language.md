@@ -65,7 +65,7 @@ When an immediate value appears as the second operand in an operation, it will b
 
 ## Labels <a name="wiki-labels"></a>
 
-Labels are strings from 2 - 31 characters long that are used to mark and refer to addresses in a code symbolically. They must match the regular expression `/[A-Z_][A-Z0-9_]{1,30}/`. A label is created by suffixing it with a colon, and is referred to by prefixing it with an at-sign :
+Labels are strings from 2 - 31 characters long that are used to mark and refer to addresses in a code symbolically. They must match the regular expression `/[A-Z_][A-Z0-9_]{1,30}|[Q-Z_][A-Z0-9_]{0,30}/` ; i.e., starting with an alpha character or underscore, less than 32 characters long, and not the single letters `A` through `P`. A label is created by suffixing it with a colon, and is referred to by prefixing it with an at-sign :
 
         b <- @foo
     foo:
