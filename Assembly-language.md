@@ -40,7 +40,7 @@ and when the right-hand side is dereferenced, the arrows can be reversed (howeve
 
 ## Operations <a name="wiki-operations"></a>
 
-Currently the following operations are supported. These operations have not yet been finalised, since some of them are not as friendly to [[synthesis]]. Operations that are guaranteed to remain appear in bold font. Keep in mind that operations take registers for both operands ; the only operations permitted with immediate values (or constant expressions composed of immediate values and references to [labels](#labels)) are addition and subtraction, due to the fixed [[instruction format]].
+Currently the following operations are supported. These operations have not yet been finalised, since some of them are not as friendly to [[synthesis]]. Operations that are guaranteed to remain appear in bold font.
 
 * X |  Y : **bitwise or** (unsigned)
 * X &  Y : **bitwise and** (unsigned)
