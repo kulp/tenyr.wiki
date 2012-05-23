@@ -1,4 +1,4 @@
-The tenyr assembly language is first of all case-insensitive. Further, it is algebraic, rather than mnemonic like most common assembly languages : it doesn't use keywords like `mov` or `xor` to signal operations to the [[assembler]]. [Examples](https://github.com/kulp/tenyr/tree/master/ex) will clarify :
+The tenyr assembly language is algebraic, rather than mnemonic like most common assembly languages : it doesn't use keywords like `mov` or `xor` to signal operations to the [[assembler]]. [Examples](https://github.com/kulp/tenyr/tree/master/ex) will clarify :
 
     _start:
         b <- 10         // set up loop constraint
@@ -33,7 +33,7 @@ where `arrow` is `<-` or `->` ; op is one of the supported [operations](#operati
      b  <- [c * 3 + d]  # load b with the value at address c*3+d
     [b] <-  c * 3 + d   # store to address b the value c*3+d
 
-and when the right-hand side is dereferenced, the arrows can be reversed (however, the immediate on the right-hand side is only 12 bits wide, because the right-hand side is technically always in the `X op Y + I` form) :
+and when the right-hand side is dereferenced, the arrows can be reversed :
 
      b  -> [c + d + 1]  # store b to address c+d+1
      b  -> [0x333]      # store b to address 0x333
