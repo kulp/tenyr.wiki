@@ -6,15 +6,12 @@ The tenyr architecture and its simulator have the following features (which may 
 
 * two's complement
     * true = -1, false = 0
-* 32-bit only (no 64-bit support planned)
-    * memory space is 24 bit (but counted in words, so about 67 MB)
-    * top 8 bits of memory addresses ignored (can be used by runtime)
+* 32-bit only
 * 16 mostly-general-purpose registers named A - P
     * register A is always zero
     * register P is IP (instruction pointer)
         * can be read and written directly
         * points to next instruction
-    * registers B-H caller-saved, registers I-O callee-saved by convention
 * no hardware stack support
 * no hardware floating-point whatsoever
 * no integer divide
