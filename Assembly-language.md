@@ -12,7 +12,7 @@ The tenyr assembly language is algebraic, rather than mnemonic like most common 
     done:
         illegal
 
-The operation "load the immediate value 10 into register B" is effected with `b <- 10`. Be aware that all immediate values are 12 bits long, and are sign-extended by default. Currently, the assembler will not warn about immediates that are too long to be represented.
+The operation "load the immediate value 10 into register B" is effected with `b <- 10`. Be aware that all immediate values are 12 bits long, and are sign-extended by default.
 
 ## Registers
 
