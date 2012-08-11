@@ -42,21 +42,23 @@ and when the right-hand side is dereferenced, the arrows can be reversed :
 
 Currently the following operations are supported. These operations have not yet been finalised, since some of them are not as friendly to [[synthesis]]. Operations that are guaranteed to remain appear in bold font.
 
-* X |  Y : **bitwise or** (unsigned)
-* X &  Y : **bitwise and** (unsigned)
-* X +  Y : **add** (signed)
-* X *  Y : **multiply** (signed)
-* X << Y : **shift left** (unsigned)
-* X <= Y : compare less than or equal (signed)
-* X == Y : compare equal (signed)
-* X ~| Y : bitwise nor (unsigned)
-* X ~& Y : bitwise nand (unsigned)
-* X ^  Y : bitwise xor (unsigned)
-* X +- Y : add two's complement (signed)
-* X ^~ Y : xor ones' complement (unsigned)
-* X >> Y : shift right logical (unsigned)
-* X >  Y : **compare greater than** (signed)
-* X <> Y : compare not equal (signed)
+Signed operations :
+* X +  Y : **add**
+* X -  Y : **subtract**
+* X *  Y : **multiply**
+* X <  Y : **compare less than**
+* X == Y : **compare equal**
+* X >  Y : **compare greater than**
+* X <> Y : compare not equal
+
+Unsigned operations :
+* X |  Y : **bitwise or**
+* X &  Y : **bitwise and**
+* X &~ Y : bitwise and ones' complement
+* X ^  Y : **bitwise xor**
+* X ^~ Y : bitwise xor ones' complement
+* X << Y : **shift left**
+* X >> Y : shift right logical
 
 When an immediate value appears as the second operand in an operation, it will be sign-extended before the operation if used in a signed operation, and zero-extended otherwise. If it appears alone on the right side of the arrow, it can be preceded by a dollar sign `$` to indicate that it should not be sign-extended ; otherwise it will be sign-extended.
 
