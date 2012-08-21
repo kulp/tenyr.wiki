@@ -3,23 +3,21 @@ The tenyr assembly language is algebraic, rather than mnemonic like most common 
     _start:
         b <- 10         // set up loop constraint
         // comments can appear anywhere on a line
-        d <- -5         // load multiplier
     top:
         b <- b - 1      // decrement loop variable
         c <- b > a      // compare b to 0
-        c <- c & d
-        p <- p + c + 1  // jump back
+        p <- c & -3 + p  // jump back
     done:
         illegal
 
-The operation "load the immediate value 10 into register B" is effected with `b <- 10`. Be aware that all immediate values are 12 bits long, and are sign-extended by default.
+The operation "load the immediate value 10 into register B" is effected with `b <- 10`. Be aware that all immediate values are 12 bits long, and are sign-extended always.
 
 ## Registers
 
-There are 16 general-purpose registers, all 32 bits wide, named A through P. Register A, when read from, is always 0 ; it can be written to, but with no effect. Register P is the program counter / instruction pointer ; it can be written to directly, but otherwise will increment by 1 with every executed instruction. Its current value is the address of the executing instruction.
+There are 16 general-purpose registers, all 32 bits wide, named A through P. Register A, when read from, is always 0 ; it can be written to, but with no effect. Register P is the program counter / instruction pointer ; it can be written to directly, but otherwise will increment by 1 with every executed instruction. Its current value is the address of the executing instruction, plus one.
 
 ## Syntax
-All operations in tenyr have basically two major forms :
+All operations in tenyr have two forms :
 
 1. Z arrow X op Y + I
 2. Z arrow X op I + Y
@@ -42,7 +40,6 @@ and when the right-hand side is dereferenced, the arrows can be reversed :
 
 Currently the following operations are supported. These operations have not yet been finalised, since some of them are not as friendly to [[synthesis]]. Operations that are guaranteed to remain appear in bold font.
 
-Signed operations :
 * X +  Y : **add**
 * X -  Y : **subtract**
 * X *  Y : **multiply**
@@ -50,8 +47,6 @@ Signed operations :
 * X == Y : **compare equal**
 * X >  Y : **compare greater than**
 * X <> Y : compare not equal
-
-Unsigned operations :
 * X |  Y : **bitwise or**
 * X &  Y : **bitwise and**
 * X &~ Y : bitwise and ones' complement
@@ -60,10 +55,7 @@ Unsigned operations :
 * X << Y : **shift left**
 * X >> Y : shift right logical
 
-When an immediate value appears as the second operand in an operation, it will be sign-extended before the operation if used in a signed operation, and zero-extended otherwise. If it appears alone on the right side of the arrow, it can be preceded by a dollar sign `$` to indicate that it should not be sign-extended ; otherwise it will be sign-extended.
-
-    B <-  0xfff # B now contains 0xffffffff
-    C <- $0xfff # C now contains 0x00000fff
+Immediate values are always sign-extended from 12 bits to 32 bits, regardless of the operation and instruction type.
 
 ## Labels <a name="wiki-labels"></a>
 
@@ -85,6 +77,7 @@ The directives currently supported are
 
 * `.word` — This directive creates 32-bit words containing the values of the expressions following it (multiple expressions must be separated by commas).
 * `.ascii` — This directive packs the double-quoted string following it at 8 bits per character into 32-bit words, little end first.
+* `.global` — This directive takes a label name and marks that label as global to the linker.
 
 ### `.word`
 For example :
@@ -101,4 +94,4 @@ For example :
 
 ## Comments
 
-Two kinds of comments are supported : C99-style comments starting with `//` and shell-style comments starting with `#`. Both types of comments extend only to the end of line, and as there is no line continuation character, every commented line must have its own `//` or `#` character. As long as the comment does not turn one token or lexeme into two, however, comments can come anywhere in the program text.
+Three kinds of comments are supported : C89-style comments (non-nesting) delimited by `/*` and `*/` ; C99-style comments starting with `//` ; and shell-style comments starting with `#`. The latter two types of comments extend only to the end of line, and as there is no line continuation character, every commented line must have its own `//` or `#` character.
