@@ -2,13 +2,12 @@ The tenyr assembler (`tas.c`) converts between tenyr [[assembly language]] and a
 
 `tas --help` produces the following usage description :
 
-    Usage:
-      ./tas [ OPTIONS ] assembly-or-image-file [ assembly-or-image-file ... ] 
+    Usage: ./tas [ OPTIONS ] file [ file ... ] 
+    Options:
       -d, --disassemble     disassemble (default is to assemble)
-      -f, --format=F        select output format ('binary' or 'text')
+      -f, --format=F        select output format (obj, raw, text, verilog)
       -o, --output=X        write output to filename X
-      -p, --preprocessor=X  pass input through preprocessor first (defaults to `cpp')
+      -s, --strict          disable syntax sugar in disassembly
+      -v, --verbose         disable simplified disassembly output
       -h, --help            display this message
-      -V, --version         print the string 'tas version 2372637'
-
-where the version number is of course subject to change (in this example it refers to [commit 2372637](https://github.com/kulp/tenyr/commit/2372637)).
+      -V, --version         print the string 'tas version v0.3.4-260-ga591c1d'
