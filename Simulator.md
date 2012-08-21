@@ -2,13 +2,28 @@ The tenyr simulator (`tsim.c`) simulates the tenyr [[machine]], reading output f
 
 `tsim --help` produces the following usage description :
 
-    Usage:
-      ./tsim [ OPTIONS ] imagefile
+    Usage: ./tsim [ OPTIONS ] image-file
+    Options:
       -a, --address=N       load instructions into memory at word address N
+      -d, --debug           start the simulator in debugger mode
+      -f, --format=F        select input format (obj, raw, text)
+      -n, --scratch         don't run default recipes
+      -p, --param=X=Y       set parameter X to value Y
+      -r, --recipe=R        run recipe R (see list below)
       -s, --start=N         start execution at word address N
-      -f, --format=F        select input format ('binary' or 'text')
       -v, --verbose         increase verbosity of output
-      -h, --help            display this message
-      -V, --version         print the string 'tsim version 1906f89'
 
-where the version number is of course subject to change (in this example it refers to [commit 1906f89](https://github.com/kulp/tenyr/commit/1906f89)).
+      -h, --help            display this message
+      -V, --version         print the string 'tsim version v0.3.4-260-ga591c1d'
+
+    Available recipes:
+      abort: call abort() when an illegal instruction is simulated
+      prealloc: preallocate memory (higher memory footprint, maybe faster)
+      sparse: use sparse memory (lower memory footprint, maybe slower)
+      serial: enable simple serial device and connect to stdio
+      spi: enable SPI emulation
+      inittrap: initialise unused memory to the illegal instruction
+      nowrap: stop when PC wraps around 24-bit boundary
+      plugin: load plugins specified through param mechanism
+    Default recipes:
+      sparse serial inittrap nowrap 
