@@ -2,7 +2,7 @@ The tenyr assembler (`tas.c`) converts between tenyr [[assembly language]] and a
 
 There are several possible assembled representations :
 
-- `obj` - [[tenyr objects]] (the default)
+- `obj` - [tenyr objects](object format) (the default)
 - `raw` - absolute binary files
 - `text` - ASCII-encoded hexadecimal 32-bit words, one per line
 - `verilog` - snippets of Verilog code that can be included in a fixed wrapper
