@@ -6,11 +6,9 @@ The tenyr assembly language is algebraic, rather than mnemonic like most common 
     top:
         b <- b - 1      // decrement loop variable
         c <- b > a      // compare b to 0
-        p <- c & -3 + p  // jump back
+        p <- c & -3 + p // jump back
     done:
         illegal
-
-The operation "load the immediate value 10 into register B" is effected with `b <- 10`. Be aware that all immediate values are 12 bits long, and are sign-extended always.
 
 ## Registers
 
@@ -22,14 +20,16 @@ All operations in tenyr have two forms :
 1. Z arrow X op Y + I
 2. Z arrow X op I + Y
 
-where `arrow` is `<-` or `->` ; op is one of the supported [operations](#operations) ; Z, X, and Y are named registers ; and I is a 12-bit sign-extended immediate value. Regardless of the `op`, the operation involving `X op _` always occurs logically before the addition of `I` or `Y`. Dereferencing (using the value as a pointer into memory, and retrieving or storing through that pointer) is also possible ; however, only one side of the arrow can be dereferenced per instruction. It is possible to leave out any one or two of the elements on the right side of the arrow ; this is effected by replacing missing operands with A (which is always zero) and missing operations with bitwise-or. For example, using real register names this time :
+where `arrow` is `<-` or `->` ; op is one of the supported [operations](#operations) ; Z, X, and Y are named registers ; and I is a 12-bit sign-extended immediate value. Regardless of the `op`, the operation involving `X op _` always occurs logically before the addition of `I` or `Y`. Dereferencing (using the value as a pointer into memory, and retrieving or storing through that pointer) is also possible ; however, only one side of the arrow can be dereferenced per instruction. It is possible to leave out any one or two of the elements on the right side of the arrow ; this is effected by replacing missing operands with A (which is always zero) and missing operations with bitwise-or.
 
-     b  <-  c + d + 1   # load b with the value c+d+1
+For example, using real register names this time :
+
+     b  <-  c           # load b with the value c
      b  <- [c + d + 1]  # load b with the value at address c+d+1
-    [b] <-  c + d + 1   # store to address b the value c+d+1
-     b  <-  c * 3 + d   # load b with the value c*3+d
-     b  <- [c * 3 + d]  # load b with the value at address c*3+d
-    [b] <-  c * 3 + d   # store to address b the value c*3+d
+    [b] <-  c     + 1   # store to address b the value (c|a)+1
+     b  <-  c * 3       # load b with the value c*3+a
+     b  <- [    3 + d]  # load b with the value at address (a|3)+d
+    [b] <-      3       # store to address b the value (a|3)+a
 
 and when the right-hand side is dereferenced, the arrows can be reversed :
 
