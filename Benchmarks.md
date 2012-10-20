@@ -1,0 +1,5 @@
+tenyr is not intended to be competitive in any particular way with existing architectures, but it is interesting to get an idea of where it sits with relation to existing architectures in terms of code density and perhaps other metrics. This page represents a collection of informal comparisons and "benchmarks" to relate tenyr to existing architectures.
+
+Code density in instruction-count and/or byte/word-count is a potentially interesting metric. We would expect tenyr to have a relatively low code density (high instruction count) due to the rigorous simplicity of its design and the lack of special accommodations for common operations. A comparison of a `QSORT(3)`-compatible routine, written in C and compiled with `gcc -Os -fomit-frame-pointer` on Debian Linux on various architectures, with an equivalent procedure written by hand in tenyr assembly, can be seen below.
+
+![Code density for a QSORT(3)-like function](http://kulp.ch/files/code%20density%20qsort.png)
