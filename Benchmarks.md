@@ -6,6 +6,6 @@ The first function analysed is an original implementation of `QSORT(3)`, an unst
 
 ![Code density for a QSORT(3)-like function](http://kulp.ch/files/density-q+b-0.png)
 
-The second function analysed is [an original implementation of `BSEARCH(3)`](https://github.com/kulp/tenyr/blob/develop/ex/bsearch.tas.cpp), a binary search algorithm. The implementation is iterative, and the only function called is the comparator function passed in as an argument. This may explain the relative competitiveness in instruction-count (51 instructions compared to an average of 46.3). Still, the only functions larger in size are rather esoteric 64-bit architectures, PA-RISC and IA64.
+The second function analysed is [an original implementation of `BSEARCH(3)`](https://github.com/kulp/tenyr/blob/develop/lib/bsearch.tas.cpp), a binary search algorithm. The implementation is iterative, and the only function called is the comparator function passed in as an argument. This may explain the relative competitiveness in instruction-count (51 instructions compared to an average of 46.3). Still, the only functions larger in size are rather esoteric 64-bit architectures, PA-RISC and IA64.
 
 ![Code density for a BSEARCH(3)-like function](http://kulp.ch/files/density-q+b-1.png)
