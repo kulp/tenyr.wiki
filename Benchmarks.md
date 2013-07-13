@@ -9,3 +9,5 @@ The first function analysed is an original implementation of `QSORT(3)` ([C vers
 The second function analysed is an original implementation of `BSEARCH(3)` ([C version](https://github.com/kulp/tenyr/blob/develop/bench/bsearch.c), [tenyr version](https://github.com/kulp/tenyr/blob/develop/lib/bsearch.tas.cpp)), a binary search algorithm. The implementation is iterative, and the only function called is the comparator function passed in as an argument. This may explain the relative competitiveness in instruction-count (51 instructions compared to an average of 46.3). Still, the only functions larger in size are rather esoteric 64-bit architectures, PA-RISC and IA64.
 
 ![Code density for a BSEARCH(3)-like function](http://kulp.ch/files/density-q+b-1.png)
+
+Note : the figures for BSEARCH(3) above are no longer accurate, since the C code has been corrected and optimised, and the tenyr code optimised. Rough numbers are (instructions,bytes) : i686=(32,76) ; x64=(38,93) ; tenyr=(40/160) ; others unknown.
