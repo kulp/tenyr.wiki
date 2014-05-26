@@ -15,21 +15,18 @@ The tenyr simulator (`tsim.c`) simulates the tenyr [[machine]], reading output f
       -v, --verbose         increase verbosity of output
 
       -h, --help            display this message
-      -V, --version         print the string `tsim version v0.5.0-30-gaf676aa'
+      -V, --version         print the string `tsim version v0.6.0-249-g309d416'
 
     Available recipes:
-      abort: abort() on illegal instruction or memory address
-      pause: wait for keystroke on illegal instruction or memory address, then exit
+      abort: abort() on illegal element or memory address
       prealloc: preallocate memory (higher memory footprint, maybe faster)
       sparse: use sparse memory (lower memory footprint, maybe slower)
       serial: enable simple serial device and connect to stdio
-      sdlvga: enable SDL VGA emulation
-      sdlled: enable SDL 7-segment display emulation
-      nowrap: stop when PC wraps around 24-bit boundary
       plugin: load plugins specified through param mechanism
+      eib: enable the External Interrupt Block
     Default recipes:
-      sparse serial nowrap plugin 
+      sparse serial plugin
 
-If tenyr is compiled without `SDL=0` (default behaviour is to compile with SDL enabled) in an environment with the upcoming SDL 2.0 available, the `sdlvga` and `sdlled` recipes above will be available, and will produce something like the following display (command line `./tsim -rsdlled -rsdlvga -rpause ex/bm_mults.texe`).
+If tenyr is compiled without `SDL=0` (default behaviour is to compile with SDL enabled) in an environment with SDL 2.0 available, the `sdlvga` and `sdlled` plugins will be available, and will produce something like the following display (command line `./tsim -@plugins/sdl.rcp ex/bm_mults.texe`).
 
 ![SDL 2.0 sdlled and sdlvga recipes with bm_mults.texe](http://kulp.ch/tenyr/rsrc/bm_mults.png)
