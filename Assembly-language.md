@@ -19,7 +19,7 @@ All operations in tenyr have essentially one form :
 
 1. Z arrow W op X + Y
 
-where `arrow` is `<-` or `->` ; op is one of the supported [operations](#operations) ; Z is a named register ; two of W, X, and Y are named registers ; and the remaining one is a 12-bit sign-extended immediate value. Regardless of the `op`, the operation involving `W op _` always occurs logically before the addition of `Y`. Dereferencing (using the value as a pointer into memory, and retrieving or storing through that pointer) is also possible ; however, only one side of the arrow can be dereferenced per instruction. It is possible to leave out any one or two of the elements on the right side of the arrow ; this is effected by replacing missing operands with A (which is always zero) and missing operations with bitwise-or.
+where `arrow` is `<-` or `->` (the latter is allowed only if the right side is dereferenced) ; op is one of the supported [operations](#operations) ; Z is a named register ; and W, X, and Y are named registers and a 12-bit sign-extended immediate values (any one of the three must be an immediate, and the remaining two are registers). Regardless of the `op`, the operation involving `W op X` always occurs logically before the addition of `Y`. Dereferencing (using the value as a pointer into memory, and retrieving or storing through that pointer) is also possible ; however, only one side of the arrow can be dereferenced per instruction. It is possible to leave out any one or two of the elements on the right side of the arrow ; this is effected by replacing missing operands with A (which is always zero) and missing operations with bitwise-or.
 
 For example, using real register names this time (whitespace is not significant, and is inserted only for comparison) :
 
@@ -35,6 +35,12 @@ and when the right-hand side is dereferenced, the arrows can be reversed :
 
      b  -> [c + d + 1]  # store b to address c+d+1
      b  -> [0x333]      # store b to address 0x333
+
+There are few accepted syntax sugars :
+
+     b <- -c # equivalent to b <- a -  c
+     b <- ~c # equivalent to b <- a ^~ c
+     b ->  c # equivalent to c <- b
 
 ## Operations <a name="wiki-operations"></a>
 
