@@ -15,14 +15,13 @@ The tenyr assembly language is algebraic, rather than mnemonic like most common 
 There are 16 general-purpose registers, all 32 bits wide, named A through P. Register A, when read from, is always 0 ; it can be written to, but with no effect. Register P is the program counter / instruction pointer ; it can be written to directly, but otherwise will increment by 1 with every executed instruction. Its current value is the address of the executing instruction, plus one.
 
 ## Syntax
-All operations in tenyr have two forms :
+All operations in tenyr have essentially one form :
 
-1. Z arrow X op Y + I
-2. Z arrow X op I + Y
+1. Z arrow W op X + Y
 
-where `arrow` is `<-` or `->` ; op is one of the supported [operations](#operations) ; Z, X, and Y are named registers ; and I is a 12-bit sign-extended immediate value. Regardless of the `op`, the operation involving `X op _` always occurs logically before the addition of `I` or `Y`. Dereferencing (using the value as a pointer into memory, and retrieving or storing through that pointer) is also possible ; however, only one side of the arrow can be dereferenced per instruction. It is possible to leave out any one or two of the elements on the right side of the arrow ; this is effected by replacing missing operands with A (which is always zero) and missing operations with bitwise-or.
+where `arrow` is `<-` or `->` ; op is one of the supported [operations](#operations) ; Z is a named register ; two of W, X, and Y are named registers ; and the remaining one is a 12-bit sign-extended immediate value. Regardless of the `op`, the operation involving `W op _` always occurs logically before the addition of `Y`. Dereferencing (using the value as a pointer into memory, and retrieving or storing through that pointer) is also possible ; however, only one side of the arrow can be dereferenced per instruction. It is possible to leave out any one or two of the elements on the right side of the arrow ; this is effected by replacing missing operands with A (which is always zero) and missing operations with bitwise-or.
 
-For example, using real register names this time :
+For example, using real register names this time (whitespace is not significant, and is inserted only for comparison) :
 
      b  <-  c           # load b with the value c
      b  <- [c + d + 1]  # load b with the value at address c+d+1
@@ -30,6 +29,7 @@ For example, using real register names this time :
      b  <-  c * 3       # load b with the value c*3+a
      b  <- [    3 + d]  # load b with the value at address (a|3)+d
     [b] <-      3       # store to address b the value (a|3)+a
+     b  <-  3 * c       # load b with the value 3*c+a
 
 and when the right-hand side is dereferenced, the arrows can be reversed :
 
@@ -38,22 +38,23 @@ and when the right-hand side is dereferenced, the arrows can be reversed :
 
 ## Operations <a name="wiki-operations"></a>
 
-Currently the following operations are supported. These operations have not yet been finalised, since some of them are not as friendly to [[synthesis]]. Operations that are guaranteed to remain appear in bold font.
+Currently the following operations are supported. These operations have not yet been finalised, but they are not likely to change.
 
-* X +  Y : **add**
-* X -  Y : **subtract**
-* X *  Y : **multiply**
-* X <  Y : **compare less than**
-* X == Y : **compare equal**
-* X >  Y : **compare greater than**
-* X <> Y : compare not equal
-* X |  Y : **bitwise or**
-* X &  Y : **bitwise and**
-* X &~ Y : bitwise and ones' complement
-* X ^  Y : **bitwise xor**
-* X ^~ Y : bitwise xor ones' complement
-* X << Y : **shift left**
-* X >> Y : shift right logical
+* X  +  Y : add
+* X  -  Y : subtract
+* X  *  Y : multiply
+* X  <  Y : compare less than
+* X  == Y : compare equal
+* X  >= Y : compare greater than or equal to
+* X  <> Y : compare not equal
+* X  |  Y : bitwise or
+* X  &  Y : bitwise and
+* X  &~ Y : bitwise and ones' complement
+* X  ^  Y : bitwise xor
+* X  ^~ Y : bitwise xor ones' complement
+* X  << Y : shift left
+* X  >> Y : shift right logical
+* X >>> Y : shift right arithmetic
 
 Immediate values are always sign-extended from 12 bits to 32 bits, regardless of the operation and instruction type.
 
@@ -77,6 +78,7 @@ The directives currently supported are
 
 * `.word` — This directive creates 32-bit words containing the values of the expressions following it (multiple expressions must be separated by commas).
 * `.ascii` — This directive packs the double-quoted string following it at 8 bits per character into 32-bit words, little end first.
+* `.utf32` — This directive creates one 32-bit word for each character in the double-quoted string following it. It's not really UTF-32, but it intends to be.
 * `.global` — This directive takes a label name and marks that label as global to the linker.
 
 ### `.word`
@@ -86,11 +88,13 @@ For example :
     .word 2 * 3, 3 * 4, 0x2
     .word (@bar + 7) * @foo - .
 
-### `.ascii`
+### `.ascii`, `.utf32`
 For example :
 
     .ascii "hello, world"
     .ascii "this" " " "is a series of " "concatenations"
+    .utf32 "hello, world"
+    .utf32 "this" " " "is a series of " "concatenations"
 
 ## Comments
 
