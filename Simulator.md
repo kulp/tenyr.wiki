@@ -1,32 +1,7 @@
 The tenyr simulator (`tsim.c`) simulates the tenyr [[machine]], reading output files (generally, `.texe` files) produced by the [[assembler]].
 
-`tsim --help` produces the following usage description :
+`tsim --help` produces a [usage description](tsim--help.md).
 
-    Usage: ./tsim [ OPTIONS ] image-file
-    Options:
-      -@, --options=X       use options from file X
-      -a, --address=N       load instructions into memory at word address N
-      -d, --debug           start the simulator in debugger mode
-      -f, --format=F        select input format (obj, raw, text)
-      -n, --scratch         don't run default recipes
-      -p, --param=X=Y       set parameter X to value Y
-      -r, --recipe=R        run recipe R (see list below)
-      -s, --start=N         start execution at word address N
-      -v, --verbose         increase verbosity of output
-
-      -h, --help            display this message
-      -V, --version         print the string `tsim version v0.6.0-249-g309d416'
-
-    Available recipes:
-      abort: abort() on illegal element or memory address
-      prealloc: preallocate memory (higher memory footprint, maybe faster)
-      sparse: use sparse memory (lower memory footprint, maybe slower)
-      serial: enable simple serial device and connect to stdio
-      plugin: load plugins specified through param mechanism
-      eib: enable the External Interrupt Block
-    Default recipes:
-      sparse serial plugin
-
-If tenyr is compiled without `SDL=0` (default behaviour is to compile with SDL enabled) in an environment with SDL 2.0 available, the `sdlvga` and `sdlled` plugins will be available, and will produce something like the following display (command line `./tsim -@plugins/sdl.rcp ex/bm_mults.texe`).
+If tenyr is compiled with SDL 2.0 support (the default, unless `SDL=0` is specified in the Make environment), the `sdlvga` and `sdlled` plugins will be available, and will produce something like the following display (command line `tsim -vv -@plugins/sdl.rcp ex/bm_mults.texe`).
 
 ![SDL 2.0 sdlled and sdlvga recipes with bm_mults.texe](http://kulp.ch/tenyr/rsrc/bm_mults.png)
