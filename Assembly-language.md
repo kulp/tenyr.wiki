@@ -1,107 +1,249 @@
-The tenyr assembly language is algebraic, rather than mnemonic like most common assembly languages : it doesn't use keywords like `mov` or `xor` to signal operations to the [[assembler]]. [Examples](https://github.com/kulp/tenyr/tree/master/ex) will clarify :
-
-    _start:
-        b <- 10         // set up loop constraint
-        // comments can appear anywhere on a line
-    top:
-        b <- b - 1      // decrement loop variable
-        c <- b > a      // compare b to 0
-        p <- c & -3 + p // jump back
-    done:
-        illegal
+# Assembler Syntax and Machine Model
 
 ## Registers
 
-There are 16 general-purpose registers, all 32 bits wide, named A through P. Register A, when read from, is always 0 ; it can be written to, but with no effect. Register P is the program counter / instruction pointer ; it can be written to directly, but otherwise will increment by 1 with every executed instruction. Its current value is the address of the executing instruction, plus one.
+**tenyr** has sixteen 32-bit two's-complement signed integer registers,
+named `A` through `P` (case is ignored). Two of these registers, `A` and
+`P`, are special, while the others are general purpose (see [Instruction
+Shorthand](#instruction-shorthand) and [Control Flow](#control-flow) for
+descriptions of the special `A` and `P` registers.
 
-## Syntax
-All operations in tenyr have essentially one form :
+## Instruction Format
 
-1. Z arrow W op X + Y
+Every **tenyr** instruction can be expressed in four algebraic
+instruction formats (type0, type1, type2, type3) :
 
-where `arrow` is `<-` or `->` (the latter is allowed only if the right side is dereferenced) ; op is one of the supported [operations](#operations) ; Z is a named register ; and W, X, and Y are named registers and a 12-bit sign-extended immediate values (any one of the three must be an immediate, and the remaining two are registers). Regardless of the `op`, the operation involving `W op X` always occurs logically before the addition of `Y`. Dereferencing (using the value as a pointer into memory, and retrieving or storing through that pointer) is also possible ; however, only one side of the arrow can be dereferenced per instruction. It is possible to leave out any one or two of the elements on the right side of the arrow ; this is effected by replacing missing operands with A (which is always zero) and missing operations with bitwise-or.
+    Z <- X op Y + I
+    Z <- X op I + Y
+    Z <- I op X + Y
+    Z <- I24
 
-For example, using real register names this time (whitespace is not significant, and is inserted only for comparison) :
+where `Z` is a register, `op` is one of the accepted arithmetic
+[operations](#operations), `+` is addition, `X` and `Y` are registers,
+`I` is any immediate integer value between -2048 and 2047 inclusive, and
+`I24` is any immediate integer value between -8388608 and 8388607
+inclusive (i.e., `I` and `I24` are 12-bit and 24-bit signed
+two's-complement integers immediates).  In the first three formats, any
+one of the operands on the right hand side can be left out, along with
+the operation that precedes it. Examples :
 
-     b  <-  c           # load b with the value c
-     b  <- [c + d + 1]  # load b with the value at address c+d+1
-    [b] <-  c     + 1   # store to address b the value (c|a)+1
-     b  <-  c * 3       # load b with the value c*3+a
-     b  <- [    3 + d]  # load b with the value at address (a|3)+d
-    [b] <-      3       # store to address b the value (a|3)+a
-     b  <-  3 * c       # load b with the value 3*c+a
+    a <- a + a + 0     # type 0
+    b <- c * d + 3     # type 0
+    c <- d - e + -2    # type 0
+    d <- e ^ f         # type 0
+    e <- f - 2         # type 1
+    f <- 2 | g         # type 2
+    g <- -h            # type 1
+    h <- i <> 0        # type 1
+    i <- j < k         # type 0
+    j <- k             # type 0
+    k <- 0x89abcd      # type 3
+    l <- a + a + 0x89a # type 0
 
-and when the right-hand side is dereferenced, the arrows can be reversed :
+## Operations
 
-     b  -> [c + d + 1]  # store b to address c+d+1
-     b  -> [0x333]      # store b to address 0x333
+Here are the operations that **tenyr** supports :
 
-There are few accepted syntax sugars :
+ Syntax         | Description
+:--------------:|:-------------------
+ `B <- C  +  D` | C add D
+ `B <- C  -  D` | C subtract D
+ `B <- C  *  D` | C multiply D
+ <code>B <- C  &#124;  D</code> | C bitwise or D
+ `B <- C  &  D` | C bitwise and D
+ `B <- C  &~ D` | C bitwise and ones' complement D
+ `B <- C  ^  D` | C bitwise xor D
+ `B <- C  ^~ D` | C xor ones' complement D
+ `B <- C <<  D` | C shift left D
+ `B <- C >>  D` | C shift right logical D
+ `B <- C >>> D` | C shift right arithmetic D
+ `B <- C  <  D` | C test less than D
+ `B <- C >=  D` | C test greater than or equal to D
+ `B <- C ==  D` | C test equal to D
+ `B <- C <>  D` | C test not equal to D
+ `B <- C ^^  D` | C pack D
 
-     b <- -c # equivalent to b <- a -  c
-     b <- ~c # equivalent to b <- a ^~ c
-     b ->  c # equivalent to c <- b
+Some of the operations merit explanation. The comparison operations
+(`<`, `>=`, `==`, and `<>`) produce a result that is either `0` (false)
+or `-1` (true). The canonical truth value in **tenyr** is `-1`, not `1`.
+This allows us to do clever things with masks, and also explains the
+existence of the special `&~` and `^~` operations -- when the second
+operand is a truth value, the bitwise complement works as a Boolean NOT.
+The operations also underlie some syntactical sugar ; for example, `B <-
+~C` is accepted by the assembler and transformed into `B <- C ^~ A`.
 
-## Operations <a name="wiki-operations"></a>
+The `pack` operation (represented by `^^`) concatenates the 20 least
+significant bits of the left operand with the 12 least significant bits
+of the right operand. This operation makes it easier to construct large
+values in registers using immediates.
 
-Currently the following operations are supported. These operations have not yet been finalised, but they are not likely to change.
+## Memory Operations
 
-* X  +  Y : add
-* X  -  Y : subtract
-* X  *  Y : multiply
-* X  <  Y : compare less than
-* X  == Y : compare equal
-* X  >= Y : compare greater than or equal to
-* X  <> Y : compare not equal
-* X  |  Y : bitwise or
-* X  &  Y : bitwise and
-* X  &~ Y : bitwise and ones' complement
-* X  ^  Y : bitwise xor
-* X  ^~ Y : bitwise xor ones' complement
-* X  << Y : shift left
-* X  >> Y : shift right logical
-* X >>> Y : shift right arithmetic
+A memory operation looks just like a register-register operation, but
+with one side of the instruction dereferenced, using brackets :
 
-Immediate values are always sign-extended from 12 bits to 32 bits, regardless of the operation and instruction type.
+     d  <- [e * 4 + f]  # a load into D
+     e  -> [f << 2]     # a store from E
+    [f] <- 2            # another kind of store, with an immediate value
 
-## Labels <a name="wiki-labels"></a>
+One instruction can't have brackets on both sides of an arrow, and an
+immediate value cannot appear on the left side of an arrow. Otherwise,
+most anything that makes sense using the operations that are valid in
+**tenyr** should be possible.
 
-Labels are strings from 2 - 31 characters long that are used to mark and refer to addresses in a code symbolically. They must match the regular expression `/[A-Z_][A-Z0-9_]{1,30}|[Q-Z_][A-Z0-9_]{0,30}/` ; i.e., starting with an alpha character or underscore, less than 32 characters long, and not the single letters `A` through `P`. A label is created by suffixing it with a colon, and is referred to by prefixing it with an at-sign :
+## Instruction Shorthand
 
-        b <- @foo
-    foo:
-        .word 0xbeef
+Although pieces of the right-hand-side of an instruction can be left
+out during assembly, under the covers all the pieces are still there ;
+the missing parts are filled in with zeros or with references to the
+special `A` register, which always contains `0`, even if it is written
+to. Therefore, each instruction in the following pairs is identical to
+the other one in the pair :
 
-at which point register B now contains the address represented by `foo`, which points to a 32-bit word containing the value `0x0000beef`. `.word` is a [directive](#directives).
+    b <- 3      ; b <- a +  a + 3
+    c <- d *  e ; c <- d *  e + 0
+    e <- 1 << b ; e <- 1 << b + a
 
-The `.` character can be used as a sort of special label reference, to the current instruction or directive. For example, if `bar` in the following example represents address 6, then the value at `bar` will be 11.
+To see the expanded form, invoke the disassembler (`tas -d`) with the
+`-v` option.
 
-    bar: .word . + 5
+## Control Flow
 
-## Directives <a name="wiki-directives"></a>
+**tenyr** has no dedicated control-flow instructions ; flow is
+controlled by updating the `P` register, which is the program counter /
+instruction pointer. Reading from `P` will produce the address of the
+currently executing instruction, plus one. Writing to it will cause the
+next instruction executed to be fetched from the address written into
+`P`. For example, if this program starts at address 0 :
 
-The directives currently supported are
+    B <- P      # after this instruction, B contains 1
+    D <- 3      # after this instruction, D contains 3
+    P <- P - 3  # this is a loop back to the first instruction above
 
-* `.word` — This directive creates 32-bit words containing the values of the expressions following it (multiple expressions must be separated by commas).
-* `.ascii` — This directive packs the double-quoted string following it at 8 bits per character into 32-bit words, little end first.
-* `.utf32` — This directive creates one 32-bit word for each character in the double-quoted string following it. It's not really UTF-32, but it intends to be.
-* `.global` — This directive takes a label name and marks that label as global to the linker.
+Notice that in the third instruction it was necessary to subtract 3
+instead of 2, because the value in `P` was effectively the location of
+the *next* instruction that would have been executed in the absence of
+a control flow change.
 
-### `.word`
-For example :
+Under normal circumstances, the programmer is not expected
+to update the `P` register in such a direct fashion,
+but rather to use a macro like `jnzrel(reg,target)` from
+[common.th](https://github.com/kulp/tenyr/blob/develop/lib/common.th) :
 
-    .word 0
-    .word 2 * 3, 3 * 4, 0x2
-    .word (@bar + 7) * @foo - .
+        D <- 5
+        C <- 10
+    loop_top:
+        C <- C - 1
+        N <- C > D
+        jnzrel(N,loop_top)
 
-### `.ascii`, `.utf32`
-For example :
+where `loop_top` is a label to jump to, and `jnzrel` means "jump if not
+zero to relative" (admittedly, this is not a very good name, because
+`N` needs to be `-1` not merely nonzero).
 
-    .ascii "hello, world"
-    .ascii "this" " " "is a series of " "concatenations"
-    .utf32 "hello, world"
-    .utf32 "this" " " "is a series of " "concatenations"
+Notice that we used `>` even though this is not one of the supported
+operations. The assembler accepts `>` and rewrites it into a valid
+**tenyr** instruction by swapping the order of the operands and using
+`<` instead. An analogous transformation occurs for `<=`.
+
+## Special instructions
+
+With the exception of type{0,1,2} instructions with an operation of 4
+(which is currently reserved), all 32-bit words decode to a legal
+operation of type 0, 1, 2, or 3. Previously in tenyr's history, there
+was one special instruction, written as `illegal` and encoded as
+`0xffffffff`, which stopped program execution in the simulator. This
+value now decodes as the type3 instruction `P -> [-1]`, which is not an
+illegal operation. The word `illegal` is still accepted, but it is now
+translated into the type3 operation `P <- -1`, which encodes as
+`0xcfffffff`. The simulator halts before attempting to execute the
+instruction at address -1.
+
+## Labels
+
+Labels can be used to identify segments of code and data. A label
+is defined by a sequence of alphanumeric characters and underscores,
+where that sequence cannot look like a register name (this restriction
+may be relaxed in the future). A label is referred to by prefixing `@`
+to its name :
+
+    data:
+        .word 0xdeadbeef
+    top:
+        B <- C
+        D <- @data
+        E <- @top
+
+Getting the value of `@label` directly isn't generally useful, because
+its value is relative to where the code or data was loaded in memory. If
+code was loaded in a single section at the default address of `0x1000`,
+one would need to add `0x1000` to `@data` to get the absolute value in
+memory. This is easier when using the special label `.`, which gives the
+offset from the beginning of the current section to the current address
+; then the expression `P - (. + 1)` will be the loading offset. This is
+handled by the `rel()` macro from
+[common.th](https://github.com/kulp/tenyr/blob/develop/lib/common.th).
+`rel()` producing a "PC-relocated" address from a label reference.
+
+## Immediates
+
+Immediate values are 12 bits wide, thus ranging from -2048 to 2047.
+ASCII (the ASCII subset of UTF-32, really) character constants can
+appear in immediate expressions :
+
+    B <- '$'
+    C <- 4
+
+An immediate value can also be an expression with multiple terms, as
+long as :
+
+1. all of the terms are constants
+2. the entire expression is enclosed in parentheses
+3. a `@label` reference occurs at most once, at the outermost nesting
+
+The result of an immediate expression is computed in the assembler, and
+only the resulting immediate value is written out. Many of the **tenyr**
+operations can be used in immediate expressions, too, as well as one
+that isn't available : integer division, with `/`. Be aware that
+currently there is no operator precedence within an immediate expression
+; expressions are evaluated left-to-right.
+
+    B <- B ^ ('A' ^ 'a')    # flip case of the character in B
+    C <- ((124 - 1) | 1)    # after this, C will contain 123
+    D <- (8 / 4)            # D will contain 2
+    E <- (16 - 8 / 4)       # E will contain 2, not 14
+
+## Directives
+
+There are a few assembly directives to make assembly easier :
+
+    .word 0, 1, 2, 0x1234, 'A'  # each value is expanded to 32 bits
+    .word (2 + @bar), (8 / 4)   # expressions are accepted by `.word`
+    .utf32 "Hello, world"       # each character in its own 32-bit word
+    .utf32 "concat" "" "enate"  # string constants concatenate
+    .utf32 "concat", "enate"    # string constants store consecutively
+    .zero 0x14                  # this creates 0x14 = 20 zeros
+    .global foo                 # mark symbol visible during linking
 
 ## Comments
 
-Three kinds of comments are supported : C89-style comments (non-nesting) delimited by `/*` and `*/` ; C99-style comments starting with `//` ; and shell-style comments starting with `#`. The latter two types of comments extend only to the end of line, and as there is no line continuation character, every commented line must have its own `//` or `#` character.
+Three kinds of comments are supported : C89-style comments (non-nesting)
+delimited by `/*` and `*/` ; C99-style comments starting with `//` ; and
+shell-style comments starting with `#`. The latter two types of comments
+extend only to the end of line, and as there is no line continuation
+character, every commented line must have its own `//` or `#` character.
+This means that `//`-comments behave differently when processed by
+**tenyr** from when processed by `cpp`, if line continuation characters
+are used. `#`-comments are recommended ; the others are deprecated.
+
+## Caveats
+
+It is intended that disassembling a program and reassembling it will
+produce an identical binary, but this is not yet guaranteed. Because
+most word-sized bit-patterns are valid **tenyr** instructions, and
+because the default disassembly of a constant value might be reassembled
+as a different value, it is recommended to use `-v` to produce verbose
+disassembly if reassembly is intended. File a bug on any situation where
+an assembler-disassembler-assembler round-trip does not produce
+identical output on each round.
+
