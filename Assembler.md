@@ -7,4 +7,4 @@ There are several possible assembled representations :
 - `text` - ASCII-encoded hexadecimal 32-bit words, one per line
 - `memh` - Verilog VMEM (IEEE Verilog-2005) memory format (described in the [`srec_vmem(5)` man page](http://linux.die.net/man/5/srec_vmem))
 
-`tas --help` produces a [[usage description|tas--help.md]].
+`tas --help` produces a [[usage description|tas--help]].
