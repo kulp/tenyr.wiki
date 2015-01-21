@@ -55,8 +55,8 @@ Here are the operations that **tenyr** supports :
  `B <- C  &~ D` | C bitwise and ones' complement D
  `B <- C  ^  D` | C bitwise xor D
  `B <- C <<  D` | C shift left D
- `B <- C >>  D` | C shift right logical D
- `B <- C >>> D` | C shift right arithmetic D
+ `B <- C >>  D` | C shift right arithmetic D
+ `B <- C >>> D` | C shift right logical D
  `B <- C  <  D` | C test less than D
  `B <- C >=  D` | C test greater than or equal to D
  `B <- C ==  D` | C test equal to D
@@ -76,6 +76,12 @@ The `pack` operation (represented by `^^`) concatenates the 20 least
 significant bits of the left operand with the 12 least significant bits
 of the right operand. This operation makes it easier to construct large
 values in registers using immediates.
+
+**tenyr** works with signed two's complement numbers - the only
+operation (besides bitwise operations that have no concept of sign) that
+is explicitly unsigned is `>>>`, the logical right shift. Whereas `>>`
+(arithmetic right shift) fills in shifted bits with the most significant
+bit of the word, `>>>` fills in zeros.
 
 ## Memory Operations
 
