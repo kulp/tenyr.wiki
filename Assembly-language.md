@@ -42,26 +42,22 @@ the operation that precedes it. Examples :
 
 ## Operations
 
-Here are the operations that **tenyr** supports :
+Here are the operations that **tenyr** supports, with their binary
+encodings. Operations are encoded this way to group hardware-similar
+operations together, differing by the most sigificant bit only. In the
+table below, the column header is read before the row ; e.g., `&` is
+`0b0001` and `-` is `0b1100`.
 
- Syntax         | Description
-:--------------:|:-------------------
- `B <- C  +  D` | C add D
- `B <- C  -  D` | C subtract D
- `B <- C  *  D` | C multiply D
- <code>B <- C  &#124;  D</code> | C bitwise or D
- <code>B <- C  &#124;~ D</code | C bitwise or ones' complement D
- `B <- C  &  D` | C bitwise and D
- `B <- C  &~ D` | C bitwise and ones' complement D
- `B <- C  ^  D` | C bitwise xor D
- `B <- C <<  D` | C shift left D
- `B <- C >>  D` | C shift right arithmetic D
- `B <- C >>> D` | C shift right logical D
- `B <- C  <  D` | C test less than D
- `B <- C >=  D` | C test greater than or equal to D
- `B <- C ==  D` | C test equal to D
- `B <- C  @  D` | C test bit position D
- `B <- C ^^  D` | C pack D
+Encoding | Operator            | Description             | Encoding | Operator             | Description
+--------:|:-------------------:|:------------------------|---------:|:--------------------:|:---------------------------------------------
+  `0000` | <code>&#124;</code> | bitwise OR              |   `1000` | <code>&#124;~</code> | bitwise OR with complemented second operand
+  `0001` |        `&`          | bitwise AND             |   `1001` |        `&~`          | bitwise AND with complemented second operand
+  `0010` |        `^`          | bitwise XOR             |   `1010` |        `^^`          | pack (see below)
+  `0011` |        `>>`         | arithmetic right shift  |   `1011` |        `>>>`         | logical right shift
+  `0100` |        `+`          | signed addition         |   `1100` |        `-`           | signed subtraction
+  `0101` |        `*`          | signed multiplication   |   `1101` |        `<<`          | left shift
+  `0110` |        `==`         | bitwise equality        |   `1110` |        `@`           | test bit at position
+  `0111` |        `<`          | signed less-than        |   `1111` |        `>=`          | signed greater-than-or-equal
 
 Some of the operations merit explanation. The test operations (`<`,
 `>=`, `==`, and `@`) produce a result that is either `0` (false) or `-1`
