@@ -34,7 +34,7 @@ the operation that precedes it. Examples :
     e <- f - 2         # type 1
     f <- 2 | g         # type 2
     g <- -h            # type 1
-    h <- i <> 0        # type 1
+    h <- i >= 0        # type 1
     i <- j < k         # type 0
     j <- k             # type 0
     k <- 0x89abcd      # type 3
@@ -60,13 +60,13 @@ Here are the operations that **tenyr** supports :
  `B <- C  <  D` | C test less than D
  `B <- C >=  D` | C test greater than or equal to D
  `B <- C ==  D` | C test equal to D
- `B <- C <>  D` | C test not equal to D
+ `B <- C  @  D` | C test bit position D
  `B <- C ^^  D` | C pack D
 
-Some of the operations merit explanation. The comparison operations
-(`<`, `>=`, `==`, and `<>`) produce a result that is either `0` (false)
-or `-1` (true). The canonical truth value in **tenyr** is `-1`, not `1`.
-This allows us to do clever things with masks, and also explains the
+Some of the operations merit explanation. The test operations (`<`,
+`>=`, `==`, and `@`) produce a result that is either `0` (false) or `-1`
+(true). The canonical truth value in **tenyr** is `-1`, not `1`.  This
+allows us to do clever things with masks, and also explains the
 existence of the special `&~` and `|~` operations -- when the second
 operand is a truth value, the bitwise complement works as a Boolean NOT.
 The operations also underlie some syntactical sugar ; for example, `B <-
