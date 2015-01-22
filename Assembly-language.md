@@ -50,10 +50,10 @@ Here are the operations that **tenyr** supports :
  `B <- C  -  D` | C subtract D
  `B <- C  *  D` | C multiply D
  <code>B <- C  &#124;  D</code> | C bitwise or D
+ <code>B <- C  &#124;~ D</code | C bitwise or ones' complement D
  `B <- C  &  D` | C bitwise and D
  `B <- C  &~ D` | C bitwise and ones' complement D
  `B <- C  ^  D` | C bitwise xor D
- `B <- C  ^~ D` | C xor ones' complement D
  `B <- C <<  D` | C shift left D
  `B <- C >>  D` | C shift right logical D
  `B <- C >>> D` | C shift right arithmetic D
@@ -67,10 +67,10 @@ Some of the operations merit explanation. The comparison operations
 (`<`, `>=`, `==`, and `<>`) produce a result that is either `0` (false)
 or `-1` (true). The canonical truth value in **tenyr** is `-1`, not `1`.
 This allows us to do clever things with masks, and also explains the
-existence of the special `&~` and `^~` operations -- when the second
+existence of the special `&~` and `|~` operations -- when the second
 operand is a truth value, the bitwise complement works as a Boolean NOT.
 The operations also underlie some syntactical sugar ; for example, `B <-
-~C` is accepted by the assembler and transformed into `B <- C ^~ A`.
+~C` is accepted by the assembler and transformed into `B <- A |~ C`.
 
 The `pack` operation (represented by `^^`) concatenates the 20 least
 significant bits of the left operand with the 12 least significant bits
