@@ -65,8 +65,9 @@ Some of the operations merit explanation. The test operations (`<`,
 allows us to do clever things with masks, and also explains the
 existence of the special `&~` and `|~` operations -- when the second
 operand is a truth value, the bitwise complement works as a Boolean NOT.
-The operations also underlie some syntactical sugar ; for example, `B <-
-~C` is accepted by the assembler and transformed into `B <- A |~ C`.
+The operations also support some syntactical sugar ; for example, `B <-
+~C` is accepted by the assembler and transformed into `B <- A |~ C` or
+`B <- 0 |~ C`, depending on the required operation type.
 
 The `pack` operation (represented by `^^`) concatenates the 20 least
 significant bits of the left operand with the 12 least significant bits
