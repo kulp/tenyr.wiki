@@ -239,14 +239,11 @@ This means that `//`-comments behave differently when processed by
 **tenyr** from when processed by `cpp`, if line continuation characters
 are used. `#`-comments are recommended ; the others are deprecated.
 
-## Caveats
+## Reversibility
 
-It is intended that disassembling a program and reassembling it will
-produce an identical binary, but this is not yet guaranteed. Because
-most word-sized bit-patterns are valid **tenyr** instructions, and
-because the default disassembly of a constant value might be reassembled
-as a different value, it is recommended to use `-v` to produce verbose
-disassembly if reassembly is intended. File a bug on any situation where
-an assembler-disassembler-assembler round-trip does not produce
-identical output on each round.
+It is intended that disassembling a program and reassembling it will produce an
+identical binary. The disassembler takes care to explicitly emit otherwise
+unnecessary (zero) operands to disambiguate instructions. Any situation where
+an assembler-disassembler-assembler round-trip does not produce identical
+output on each round is a bug, and should be reported.
 
