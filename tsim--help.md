@@ -10,7 +10,7 @@
       -v, --verbose         increase verbosity of output
     
       -h, --help            display this message
-      -V, --version         print the string `tsim version v0.7.0...'
+      -V, --version         print the string `tsim version v0.8.0...'
     
     Available recipes:
       abort: abort() on illegal element or memory address

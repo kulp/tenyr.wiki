@@ -7,4 +7,4 @@
       -s, --strict          disable syntax sugar in disassembly
       -v, --verbose         disable simplified disassembly output
       -h, --help            display this message
-      -V, --version         print the string `tas version v0.7.0...'
+      -V, --version         print the string `tas version v0.8.0...'
