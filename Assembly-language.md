@@ -37,7 +37,7 @@ the operation that precedes it. Examples :
     h <- i >= 0        # type 1
     i <- j < k         # type 0
     j <- k             # type 0
-    k <- 0x89abcd      # type 3
+    k <- 0x79abcd      # type 3
     l <- a + a + 0x89a # type 0
 
 ## Operations
@@ -85,14 +85,12 @@ bit of the word, `>>>` fills in zeros.
 A memory operation looks just like a register-register operation, but
 with one side of the instruction dereferenced, using brackets :
 
-     d  <- [e * 4 + f]  # a load into D
-     e  -> [f << 2]     # a store from E
-    [f] <- 2            # another kind of store, with an immediate value
+     D  <- [E  *  4 + F] # a load into D
+     E  -> [F  << 2]     # a store from E
+    [F] <-  2            # another kind of store, with an immediate value
 
 One instruction can't have brackets on both sides of an arrow, and an
-immediate value cannot appear on the left side of an arrow. Otherwise,
-most anything that makes sense using the operations that are valid in
-**tenyr** should be possible.
+immediate value cannot appear on the left side of an arrow.
 
 ## Instruction Shorthand
 
@@ -103,9 +101,9 @@ special `A` register, which always contains `0`, even if it is written
 to. Therefore, each instruction in the following pairs is identical to
 the other one in the pair :
 
-    b <- 3      ; b <- a +  a + 3
-    c <- d *  e ; c <- d *  e + 0
-    e <- 1 << b ; e <- 1 << b + a
+    B  <-  3       ; B  <-  A  |  A + 0x00000003
+    C  <-  D  *  E ; C  <-  D  *  E + 0x00000000
+    E  <-  1  << B ; E  <-  0x00000001  << B + A
 
 To see the expanded form, invoke the disassembler (`tas -d`) with the
 `-v` option.
@@ -133,6 +131,7 @@ to update the `P` register in such a direct fashion,
 but rather to use a macro like `jnzrel(reg,target)` from
 [common.th](https://github.com/kulp/tenyr/blob/develop/lib/common.th) :
 
+    #include "common.th"
         D <- 5
         C <- 10
     loop_top:
@@ -151,16 +150,14 @@ operations. The assembler accepts `>` and rewrites it into a valid
 
 ## Special instructions
 
-With the exception of type{0,1,2} instructions with an operation of 4
-(which is currently reserved), all 32-bit words decode to a legal
-operation of type 0, 1, 2, or 3. Previously in tenyr's history, there
-was one special instruction, written as `illegal` and encoded as
-`0xffffffff`, which stopped program execution in the simulator. This
-value now decodes as the type3 instruction `P -> [-1]`, which is not an
-illegal operation. The word `illegal` is still accepted, but it is now
-translated into the type3 operation `P <- -1`, which encodes as
-`0xcfffffff`. The simulator halts before attempting to execute the
-instruction at address -1.
+Every 32-bit word decodes to a legal operation of type 0, 1, 2, or 3.
+Previously in tenyr's history, there was one special instruction, written as
+`illegal` and encoded as `0xffffffff`, which stopped program execution in the
+simulator. This value now decodes as the type3 instruction `P -> [0xffffffff]`,
+which is not an illegal operation. The word `illegal` is still accepted, but it
+is now translated into the type3 operation `P <- 0xffffffff`, which encodes as
+`0xcfffffff`. The simulator halts before attempting to execute the instruction
+at address -1.
 
 ## Labels
 
@@ -186,13 +183,14 @@ offset from the beginning of the current section to the current address
 ; then the expression `P - (. + 1)` will be the loading offset. This is
 handled by the `rel()` macro from
 [common.th](https://github.com/kulp/tenyr/blob/develop/lib/common.th).
-`rel()` producing a "PC-relocated" address from a label reference.
+`rel()` produces a "PC-relocated" address from a label reference.
 
 ## Immediates
 
-Immediate values are 12 bits wide, thus ranging from -2048 to 2047.
-ASCII (the ASCII subset of UTF-32, really) character constants can
-appear in immediate expressions :
+Immediate values in type{0,1,2} instructions are 12 bits wide, thus ranging
+from -2048 to 2047. In type3 instructions, they are 24 bits wide, thus ranging
+from -8388608 to 8388607.  ASCII (the ASCII subset of UTF-32, really) character
+constants can appear in immediate expressions :
 
     B <- '$'
     C <- 4
@@ -204,12 +202,12 @@ long as :
 2. the entire expression is enclosed in parentheses
 3. a `@label` reference occurs at most once, at the outermost nesting
 
-The result of an immediate expression is computed in the assembler, and
-only the resulting immediate value is written out. Many of the **tenyr**
-operations can be used in immediate expressions, too, as well as one
-that isn't available : integer division, with `/`. Be aware that
-currently there is no operator precedence within an immediate expression
-; expressions are evaluated left-to-right.
+The result of an immediate expression is computed in the assembler, and only
+the resulting immediate value is written out. Many of the **tenyr** operations
+can be used in immediate expressions, too, as well as an additional one :
+integer division, with `/`. Be aware that currently there is no operator
+precedence within an immediate expression ; expressions are evaluated
+left-to-right.
 
     B <- B ^ ('A' ^ 'a')    # flip case of the character in B
     C <- ((124 - 1) | 1)    # after this, C will contain 123
@@ -246,4 +244,3 @@ identical binary. The disassembler takes care to explicitly emit otherwise
 unnecessary (zero) operands to disambiguate instructions. Any situation where
 an assembler-disassembler-assembler round-trip does not produce identical
 output on each round is a bug, and should be reported.
-
