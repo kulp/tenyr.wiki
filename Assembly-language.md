@@ -205,14 +205,13 @@ long as :
 The result of an immediate expression is computed in the assembler, and only
 the resulting immediate value is written out. Many of the **tenyr** operations
 can be used in immediate expressions, too, as well as an additional one :
-integer division, with `/`. Be aware that currently there is no operator
-precedence within an immediate expression ; expressions are evaluated
-left-to-right.
+integer division, with `/`. Operator precedence within an immediate expression
+follows the rules for the C language.
 
     B <- B ^ ('A' ^ 'a')    # flip case of the character in B
     C <- ((124 - 1) | 1)    # after this, C will contain 123
     D <- (8 / 4)            # D will contain 2
-    E <- (16 - 8 / 4)       # E will contain 2, not 14
+    E <- (16 - 8 / 4)       # E will contain 14, not 2
 
 ## Directives
 
