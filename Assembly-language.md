@@ -187,8 +187,8 @@ handled by the `rel()` macro from
 ## Immediates
 
 Immediate values in type{0,1,2} instructions are 12 bits wide, thus ranging
-from -2048 to 2047. In type3 instructions, they are 24 bits wide, thus ranging
-from -8388608 to 8388607.  ASCII (the ASCII subset of UTF-32, really) character
+from -2048 to 2047. In type3 instructions, they are 20 bits wide, thus ranging
+from -524288 to 524287. ASCII (the ASCII subset of UTF-32, really) character
 constants can appear in immediate expressions :
 
     B <- '$'
