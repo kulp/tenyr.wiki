@@ -151,13 +151,12 @@ operations. The assembler accepts `>` and rewrites it into a valid
 
 ## Special instructions
 
-With the exception of type{0,1,2} instructions with an operation of 4
-(which is currently reserved), all 32-bit words decode to a legal
-operation of type 0, 1, 2, or 3. The token `illegal` is accepted by the
-assembler and encoded as `0xffffffff`, which is the type3 instruction
-`P <- [P - 1]`. This instruction will update P with the value of the
-instruction itself, so it has the effect of `P <- 0xffffffff`. The simulator
-halts before attempting to execute the instruction at address 0xffffffff.
+All 32-bit words decode to a legal instruction of type 0, 1, 2, or 3. The token
+`illegal` is accepted by the assembler and encoded as `0xffffffff`, which is
+the type3 instruction `P <- [P - 1]`. This instruction will update P with the
+value of the instruction itself, so it has the effect of `P <- 0xffffffff`. The
+simulator halts before attempting to execute the instruction at address
+0xffffffff.
 
 ## Labels
 
