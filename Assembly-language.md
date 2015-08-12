@@ -6,7 +6,7 @@
 named `A` through `P` (case is ignored). Two of these registers, `A` and
 `P`, are special, while the others are general purpose (see [Instruction
 Shorthand](#instruction-shorthand) and [Control Flow](#control-flow) for
-descriptions of the special `A` and `P` registers.
+descriptions of the special `A` and `P` registers).
 
 ## Instruction Format
 
