@@ -63,3 +63,7 @@ ERROR: ../verilog/ram.v:27: $readmemh: Unable to open default.memh for reading.
 VCD info: dumpfile Top.vcd opened for output.
 rm tiniest.texe tiniest.tas tiniest.to
 ```
+
+Once you have the `.vcd` file loaded in GTKWave, you can select signals to view. You can also use the Translate Filter File and Translate Filter Process features with the files in `scripts/gtkwave` to translate signals automatically (e.g., to show the decoding of an instruction).
+
+![GTKWave Icarus demonstration](http://kulp.ch/tenyr/rsrc/gtkwave-icarus-2.png)
