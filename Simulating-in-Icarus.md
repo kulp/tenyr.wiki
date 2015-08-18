@@ -35,6 +35,7 @@ Now you are ready to run a **tenyr** code under the simulated Verilog machine. W
 Here we use `V=1` on the command line to show the commands being executed. The .texe file is automatically built if it does not exist, and then `vvp` is run with the correct arguments to load that .texe file into the simulator. Here is a test of the shortest legal terminating program :
 
 ```
+ $ cd hw/icarus
  $ echo illegal > tiniest.tas.cpp
  $ make run_tiniest V=1
 mkdir -p .
