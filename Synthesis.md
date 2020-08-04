@@ -5,6 +5,6 @@ One of tenyr's goals is to be [synthesisable](http://en.wikipedia.org/wiki/Logic
 The basis of the Verilog implementation is found in [`hw/verilog/`](https://github.com/kulp/tenyr/tree/develop/hw/verilog) ; there are directories with code specific to :
 
 * [Icarus Verilog](http://iverilog.icarus.com/) simulation --- [`hw/icarus/`](https://github.com/kulp/tenyr/tree/develop/hw/icarus)
-* [Xilinx ISE](http://www.xilinx.com/products/design-tools/ise-design-suite/ise-webpack.html) synthesis (tested) --- [`hw/xilinx/`](https://github.com/kulp/tenyr/tree/develop/hw/xilinx)
+* [Xilinx ISE](http://www.xilinx.com/products/design-tools/ise-design-suite/ise-webpack.html) synthesis (previously demonstrated, stale) --- [`hw/xilinx/`](https://github.com/kulp/tenyr/tree/develop/hw/xilinx)
 * Lattice synthesis (untested) --- [`hw/lattice/`](https://github.com/kulp/tenyr/tree/develop/hw/lattice)
 * [VPI](http://en.wikipedia.org/wiki/Verilog_Procedural_Interface) --- [`hw/vpi/`](https://github.com/kulp/tenyr/tree/develop/hw/vpi)
