@@ -174,9 +174,11 @@ to its name :
         E <- @top
 
 Getting the value of `@label` directly isn't generally useful, because
-its value is relative to where the code or data was loaded in memory. If
-code was loaded in a single section at the default address of `0x1000`,
-one would need to add `0x1000` to `@data` to get the absolute value in
+its value is relative to the base of the fully-linked object that
+contains that symbol, and the link-time base address might not be equal
+to the runtime base address where the code or data is loaded in memory.
+If code is loaded in a single section at a base address of `0x1000`, one
+would need to add `0x1000` to `@data` to get the absolute value in
 memory. This is easier when using the special label `.`, which gives the
 offset from the beginning of the current section to the current address
 ; then the expression `P - (. + 1)` will be the loading offset. This is
