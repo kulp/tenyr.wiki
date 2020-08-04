@@ -17,12 +17,6 @@ focuses on simplicity of design and implementation. **tenyr** comprises :
   * [random snakes](https://github.com/kulp/tenyr/blob/develop/ex/bm_snake.tas.cpp) ([running in the simulator](https://vimeo.com/98338696), [running on the FPGA](https://vimeo.com/103773300))
   * a [recursive Fibonacci number generator](https://github.com/kulp/tenyr/blob/develop/ex/bm_fib.tas.cpp)
 
-Someday it will also include :
-
-* [a Forth environment](https://github.com/kulp/tenyr/tree/develop/forth) (work in progress)
-* a C compiler based on LCC
-* a novel cooperative real-time operating system
-
 Explore a [simple online demo of the **tenyr** toolset](http://demo.tenyr.info/).
 
 This page serves as a general overview of the design of **tenyr**. It
