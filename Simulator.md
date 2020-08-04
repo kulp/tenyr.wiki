@@ -1,4 +1,4 @@
-The tenyr simulator (`tsim.c`) simulates the tenyr [[machine]], reading output files (generally, `.texe` files) produced by the [[assembler]].
+The tenyr simulator (`tsim.c`) simulates the tenyr [[machine]], reading `.texe` files produced by the [[linker]] from `.to` files produced by the [[assembler]].
 
 `tsim --help` produces a [[usage description|tsim--help]].
 
