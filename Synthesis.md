@@ -6,6 +6,5 @@ The basis of the Verilog implementation is found in [`hw/verilog/`](https://gith
 
 * [Icarus Verilog](http://iverilog.icarus.com/) simulation --- [`hw/icarus/`](https://github.com/kulp/tenyr/tree/develop/hw/icarus)
 * [Xilinx ISE](http://www.xilinx.com/products/design-tools/ise-design-suite/ise-webpack.html) synthesis (tested) --- [`hw/xilinx/`](https://github.com/kulp/tenyr/tree/develop/hw/xilinx)
-* [Altera Quartus II](http://www.altera.com/products/software/quartus-ii/web-edition/qts-we-index.html) synthesis (untested) --- [`hw/quartus/`](https://github.com/kulp/tenyr/tree/develop/hw/quartus)
 * Lattice synthesis (untested) --- [`hw/lattice/`](https://github.com/kulp/tenyr/tree/develop/hw/lattice)
 * [VPI](http://en.wikipedia.org/wiki/Verilog_Procedural_Interface) --- [`hw/vpi/`](https://github.com/kulp/tenyr/tree/develop/hw/vpi)
