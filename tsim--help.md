@@ -2,21 +2,24 @@
     Options:
       -@, --options=X       use options from file X
       -a, --address=N       load instructions into memory at word address N
-      -f, --format=F        select input format (obj, raw, text, memh)
+      -f, --format=F        select input format (obj, text, memh)
       -n, --scratch         don't run default recipes
       -p, --param=X=Y       set parameter X to value Y
       -r, --recipe=R        run recipe R (see list below)
       -s, --start=N         start execution at word address N
       -v, --verbose         increase verbosity of output
-    
+
       -h, --help            display this message
-      -V, --version         print the string `tsim version v0.9.2...'
-    
-    Available recipes:
-      prealloc: preallocate memory (higher memory footprint, maybe faster)
-      sparse: use sparse memory (lower memory footprint, maybe slower)
-      serial: enable simple serial device and connect to stdio
-      plugin: load plugins specified through param mechanism
+      -V, --version         print the string `tsim version v0.9.7...'
+
+    Available recipes (in alphabetical order):
+      emscript: change behaviour to use an event loop for emscripten
       jit: use a JIT compiler (usually faster, but no -v supported)
-    Default recipes:
-      sparse serial plugin 
+      plugin: load plugins specified through param mechanism
+      prealloc: preallocate memory (higher memory footprint, maybe faster)
+      serial: enable simple serial device and connect to stdio
+      sparse: use sparse memory (lower memory footprint, maybe slower)
+      top_page: map a page at the highest addresses in memory
+      tsimrc: parse tsimrc, after command-line args
+    Default recipes (in order of execution):
+      tsimrc sparse serial plugin top_page 
