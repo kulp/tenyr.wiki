@@ -228,14 +228,8 @@ There are a few assembly directives to make assembly easier :
 
 ## Comments
 
-Three kinds of comments are supported : C89-style comments (non-nesting)
-delimited by `/*` and `*/` ; C99-style comments starting with `//` ; and
-shell-style comments starting with `#`. The latter two types of comments
-extend only to the end of line, and as there is no line continuation
-character, every commented line must have its own `//` or `#` character.
-This means that `//`-comments behave differently when processed by
-**tenyr** from when processed by `cpp`, if line continuation characters
-are used. `#`-comments are recommended ; the others are deprecated.
+Comments start at a `#` character and continue to the end of a line. The
+code examples above show valid comments.
 
 ## Reversibility
 
