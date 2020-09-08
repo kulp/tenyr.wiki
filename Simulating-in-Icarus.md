@@ -36,10 +36,8 @@ Here we use `V=1` on the command line to show the commands being executed. The .
 
 ```
  $ cd hw/icarus
- $ echo illegal > tiniest.tas.cpp
+ $ echo illegal > tiniest.tas
  $ make run_tiniest V=1
-mkdir -p .
-cc -E -D"PATH_COMPONENT_SEPARATOR_CHAR='/'" -D'PATH_COMPONENT_SEPARATOR_STR="/"' -D"PATH_SEPARATOR_CHAR=':'" -DNDEBUG  -I.../tenyr/src/os/Linux -I.../tenyr/src/os/default - < tiniest.tas.cpp -o tiniest.tas
 mkdir -p .
 .../tenyr/build/x86_64-linux-gnu/tas -otiniest.to tiniest.tas
 .../tenyr/build/x86_64-linux-gnu/tld -otiniest.texe tiniest.to
@@ -56,7 +54,6 @@ By default only 32 periods of the clock are simulated. This is not enough for an
 
 ```
 $ make run_tiniest PERIODS=2000
-[ CPP ] tiniest.tas.cpp
 [ TAS ] tiniest.tas
 [ TLD ] tiniest.texe
 WARNING: ../verilog/ram.v:27: $readmemh: Standard inconsistency, following 1364-2005.
