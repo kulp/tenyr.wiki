@@ -127,22 +127,15 @@ instead of 2, because the value in `P` was effectively the location of
 the *next* instruction that would have been executed in the absence of
 a control flow change.
 
-Under normal circumstances, the programmer is not expected
-to update the `P` register in such a direct fashion,
-but rather to use a macro like `jnzrel(reg,target)` from
-[common.th](https://github.com/kulp/tenyr/blob/develop/lib/common.th) :
+Under normal circumstances, the programmer will likely use the `@+symbol`
+shorthand forms (syntax sugar) to update the `P` register :
 
-    #include "common.th"
         D <- 5
         C <- 10
     loop_top:
         C <- C - 1
         N <- C > D
-        jnzrel(N,loop_top)
-
-where `loop_top` is a label to jump to, and `jnzrel` means "jump if not
-zero to relative" (admittedly, this is not a very good name, because
-`N` needs to be `-1` not merely nonzero).
+        P <- @+loop_top & N + P
 
 Notice that we used `>` even though this is not one of the supported
 operations. The assembler accepts `>` and rewrites it into a valid
@@ -180,11 +173,10 @@ to the runtime base address where the code or data is loaded in memory.
 If code is loaded in a single section at a base address of `0x1000`, one
 would need to add `0x1000` to `@data` to get the absolute value in
 memory. This is easier when using the special label `.`, which gives the
-offset from the beginning of the current section to the current address
-; then the expression `P - (. + 1)` will be the loading offset. This is
-handled by the `rel()` macro from
-[common.th](https://github.com/kulp/tenyr/blob/develop/lib/common.th).
-`rel()` produces a "PC-relocated" address from a label reference.
+offset from the beginning of the current section to the current address ; then
+the expression `P - (. + 1)` will be the loading offset. This is handled by
+the `@+symbol` syntax sugar mentioned previously, which produces a
+"PC-relocated" address from a label reference.
 
 ## Immediates
 
