@@ -182,8 +182,8 @@ the `@+symbol` syntax sugar mentioned previously, which produces a
 
 Immediate values in type{0,1,2} instructions are 12 bits wide, thus ranging
 from -2048 to 2047. In type3 instructions, they are 20 bits wide, thus ranging
-from -524288 to 524287. ASCII (the ASCII subset of UTF-32, really) character
-constants can appear in immediate expressions :
+from -524288 to 524287. Character constants (in the local character encoding)
+can appear in immediate expressions :
 
     B <- '$'
     C <- 4
@@ -212,9 +212,9 @@ There are a few assembly directives to make assembly easier :
 
     .word 0, 1, 2, 0x1234, 'A'  # each value is expanded to 32 bits
     .word (2 + @bar), (8 / 4)   # expressions are accepted by `.word`
-    .utf32 "Hello, world"       # each character in its own 32-bit word
-    .utf32 "concat" "" "enate"  # string constants concatenate
-    .utf32 "concat", "enate"    # string constants store consecutively
+    .chars "Hello, world"       # each character in its own 32-bit word
+    .chars "concat" "" "enate"  # string constants concatenate
+    .chars "concat", "enate"    # string constants store consecutively
     .zero 0x14                  # this creates 0x14 = 20 zeros
     .global foo                 # mark symbol visible during linking
 
