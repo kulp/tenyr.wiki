@@ -8,12 +8,11 @@
       -r, --recipe=R        run recipe R (see list below)
       -s, --start=N         start execution at word address N
       -v, --verbose         increase verbosity of output
-
+    
       -h, --help            display this message
-      -V, --version         print the string `tsim version v0.9.7...'
-
+      -V, --version         print a string describing the version
+    
     Available recipes (in alphabetical order):
-      emscript: change behaviour to use an event loop for emscripten
       jit: use a JIT compiler (usually faster, but no -v supported)
       plugin: load plugins specified through param mechanism
       prealloc: preallocate memory (higher memory footprint, maybe faster)
@@ -21,5 +20,6 @@
       sparse: use sparse memory (lower memory footprint, maybe slower)
       top_page: map a page at the highest addresses in memory
       tsimrc: parse tsimrc, after command-line args
+      zero_word: make address zero readable and writable
     Default recipes (in order of execution):
       tsimrc sparse serial plugin top_page 

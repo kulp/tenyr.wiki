@@ -7,4 +7,4 @@
       -q, --quiet           disable disassembly output comments
       -v, --verbose         disable simplified disassembly output
       -h, --help            display this message
-      -V, --version         print the string `tas version v0.9.7...'
+      -V, --version         print a string describing the version
