@@ -1,4 +1,4 @@
-    Usage: tas [ OPTIONS ] file [ file ... ] 
+    Usage: tas [ OPTIONS ] file [ file ... ]
     Options:
       -d, --disassemble     disassemble (default is to assemble)
       -f, --format=F        select output format (obj, text, memh)
