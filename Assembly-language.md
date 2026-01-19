@@ -27,19 +27,19 @@ two's-complement integers immediates).  In the first three formats, any
 one of the operands on the right hand side can be left out, along with
 the operation that precedes it. Examples :
 
-    a <- a + a + 0     # type 0
-    b <- c * d + 3     # type 0
-    c <- d - e + -2    # type 0
-    d <- e ^ f         # type 0
-    e <- f - 2         # type 1
-    f <- 2 | g         # type 2
-    g <- -h            # type 1
-    h <- i >= 0        # type 1
-    i <- j < k         # type 0
-    j <- k             # type 0
-    k <- j + 0x7abcd   # type 3
-    l <- 0x7abcd       # type 3
-    m <- a + a + 0x79a # type 0
+    a <- a + a + 0     # type 0:   A  <-  A  +  A + 0x00000000
+    b <- c * d + 3     # type 0:   B  <-  C  *  D + 0x00000003
+    c <- d - e + -2    # type 0:   C  <-  D  -  E + 0xfffffffe
+    d <- e ^ f         # type 0:   D  <-  E  ^  F + 0x00000000
+    e <- f - 2         # type 3:   E  <-  F  +  0xfffffffe
+    f <- 2 | g         # type 2:   F  <-  0x00000002  |  G + A
+    g <- -h            # type 2:   G  <-  0x00000000  -  H + A
+    h <- i >= 0        # type 1:   H  <-  I  >= 0x00000000 + A
+    i <- j < k         # type 0:   I  <-  J  <  K + 0x00000000
+    j <- k             # type 1:   J  <-  A  |  0x00000000 + K
+    k <- j + 0x7abcd   # type 3:   K  <-  J  +  0x0007abcd
+    l <- 0x7abcd       # type 3:   L  <-  A  +  0x0007abcd
+    m <- a + a + 0x79a # type 0:   M  <-  A  +  A + 0x0000079a
 
 ## Operations
 
